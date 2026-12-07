@@ -1,13 +1,19 @@
 package com.fincore.controller;
 
+import java.util.List;
+
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import com.fincore.dto.customer.CustomerRequest;
 import com.fincore.dto.customer.CustomerResponse;
+import com.fincore.repository.AccountRepository;
 import com.fincore.service.CustomerService;
 
 import jakarta.validation.Valid;
@@ -26,5 +32,22 @@ public class CustomerController {
 	public ResponseEntity<CustomerResponse> registerCustomers(@RequestBody @Valid CustomerRequest custReq) {
 
 		return ResponseEntity.ok(custService.registerCustomer(custReq));
+	}
+
+	@GetMapping("/{customerId}")
+	public ResponseEntity<CustomerResponse> getCustomerById(@PathVariable Long customerId) {
+
+		return ResponseEntity.ok(custService.getCustomerById(customerId));
+	}
+
+	@GetMapping("/getAll")
+	public ResponseEntity<List<CustomerResponse>> getAllCustomers() {
+		return ResponseEntity.ok(custService.getAllCustomers());
+	}
+
+	@PutMapping("/update/{customerId}")
+	public ResponseEntity<CustomerResponse> updateCustomer(@Valid @PathVariable Long customerId,
+			@RequestBody CustomerRequest req) {
+		return ResponseEntity.ok(custService.updateCustomer(customerId, req));
 	}
 }

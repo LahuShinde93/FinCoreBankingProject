@@ -41,9 +41,11 @@ public class Customer {
 	private String address;
 	@Column(nullable = false, length = 20)
 	private String status = "ACTIVE";
-	
+
 	@CreationTimestamp
 	private LocalDateTime createdAt;
+
+	@UpdateTimestamp
 	private LocalDateTime updatedAt;
 
 	@OneToMany(mappedBy = "customer")

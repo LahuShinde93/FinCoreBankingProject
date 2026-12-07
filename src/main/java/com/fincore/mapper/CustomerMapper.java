@@ -40,7 +40,7 @@ public class CustomerMapper {
 		custResp.setDateOfBirth(customer.getDateOfBirth());
 		custResp.setStatus(customer.getStatus());
 		custResp.setCreatedAt(customer.getCreatedAt());
+		custResp.setUpdatedAt(customer.getUpdatedAt());
 		return custResp;
 	}
-
 }

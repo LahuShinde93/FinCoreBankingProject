@@ -1,5 +1,7 @@
 package com.fincore.service;
 
+import java.util.List;
+
 import org.springframework.stereotype.Service;
 
 import com.fincore.dto.customer.CustomerRequest;
@@ -25,5 +27,31 @@ public class CustomerService {
 
 		return CustomerMapper.toCustomerResponse(save);
 
+	}
+
+	public CustomerResponse getCustomerById(Long customerId) {
+
+		Customer customer = customerRepo.findById(customerId)
+				.orElseThrow(() -> new RuntimeException("Customer not found with ID: " + customerId));
+
+		return CustomerMapper.toCustomerResponse(customer);
+	}
+
+	public List<CustomerResponse> getAllCustomers() {
+		return customerRepo.findAll().stream().map(CustomerMapper::toCustomerResponse).toList();
+	}
+
+	public CustomerResponse updateCustomer(Long customerId, CustomerRequest req) {
+		Customer existing = customerRepo.findById(customerId)
+				.orElseThrow(() -> new RuntimeException("Customer not found with ID: " + customerId));
+
+		existing.setAddress(req.getAddress());
+		existing.setFirstName(req.getFirstName());
+		existing.setLastName(req.getLastName());
+		existing.setEmail(req.getEmail());
+		existing.setMobileNumber(req.getMobileNumber());
+		existing.setDateOfBirth(req.getDateOfBirth());
+		customerRepo.save(existing);
+		return CustomerMapper.toCustomerResponse(existing);
 	}
 }

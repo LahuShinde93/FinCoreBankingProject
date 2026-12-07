@@ -16,5 +16,6 @@ public class CustomerResponse {
 	private LocalDate dateOfBirth;
 	private String status;
 	private LocalDateTime createdAt;
+	private LocalDateTime updatedAt;
 
 }
